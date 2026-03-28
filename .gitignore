@@ -17,5 +17,4 @@ input/ad_data.csv
 .DS_Store
 
 # IDE
-.cursor/
 .vscode/
