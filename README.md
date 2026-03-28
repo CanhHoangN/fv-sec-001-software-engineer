@@ -29,17 +29,21 @@ pip install -r requirements.txt
 python3 aggregator.py --input input/ad_data.csv --output results/
 ```
 
-| Argument | Description |
-|----------|-------------|
-| `--input` | Path to the input CSV file |
+
+| Argument   | Description                                                                |
+| ---------- | -------------------------------------------------------------------------- |
+| `--input`  | Path to the input CSV file                                                 |
 | `--output` | Directory where output files are written (created automatically if absent) |
+
 
 **Output files:**
 
-| File | Description |
-|------|-------------|
-| `results/top10_ctr.csv` | Top 10 campaigns by highest CTR |
+
+| File                    | Description                                                         |
+| ----------------------- | ------------------------------------------------------------------- |
+| `results/top10_ctr.csv` | Top 10 campaigns by highest CTR                                     |
 | `results/top10_cpa.csv` | Top 10 campaigns by lowest CPA (zero-conversion campaigns excluded) |
+
 
 **Example terminal output:**
 
@@ -73,11 +77,13 @@ docker run --rm \
   --output results/
 ```
 
-| Flag | Purpose |
-|------|---------|
-| `--rm` | Remove the container automatically after it exits |
-| `-v "$(pwd)/input":/app/input` | Mount local `input/` folder into the container |
+
+| Flag                               | Purpose                                                       |
+| ---------------------------------- | ------------------------------------------------------------- |
+| `--rm`                             | Remove the container automatically after it exits             |
+| `-v "$(pwd)/input":/app/input`     | Mount local `input/` folder into the container                |
 | `-v "$(pwd)/results":/app/results` | Mount local `results/` folder — output files are written here |
+
 
 Output files land in `results/` on the host machine exactly as with the local run.
 
@@ -87,11 +93,13 @@ Output files land in `results/` on the host machine exactly as with the local ru
 
 ## Libraries Used
 
-| Library | Version | Purpose |
-|---------|---------|---------|
-| [duckdb](https://duckdb.org) | 1.5.1 | Core aggregation engine |
-| [pandas](https://pandas.pydata.org) | 3.0.1 | DataFrame returned by DuckDB `.df()`, CSV writing |
-| [pytest](https://pytest.org) | 9.0.2 | Test framework |
+
+| Library                             | Version | Purpose                                           |
+| ----------------------------------- | ------- | ------------------------------------------------- |
+| [duckdb](https://duckdb.org)        | 1.5.1   | Core aggregation engine                           |
+| [pandas](https://pandas.pydata.org) | 3.0.1   | DataFrame returned by DuckDB `.df()`, CSV writing |
+| [pytest](https://pytest.org)        | 9.0.2   | Test framework                                    |
+
 
 ---
 
@@ -99,10 +107,12 @@ Output files land in `results/` on the host machine exactly as with the local ru
 
 Measured on the actual `input/ad_data.csv` (~995 MB, 26,843,545 rows):
 
-| Metric | Result |
-|--------|--------|
-| **Processing time** | **1.46 s** |
+
+| Metric                   | Result     |
+| ------------------------ | ---------- |
+| **Processing time**      | **1.46 s** |
 | **Peak memory (Python)** | **0.4 MB** |
+
 
 > Peak memory is measured via `tracemalloc`, which tracks Python-level allocations only. DuckDB manages its own internal buffers natively and streams the CSV without materialising it into Python memory.
 
@@ -150,19 +160,21 @@ An Agent Skill is a `SKILL.md` file stored under `.cursor/skills/` that the AI r
 └── docker-reference.md   # Dockerfile and volume-mount patterns
 ```
 
-**`SKILL.md` encodes:**
+`**SKILL.md` encodes:**
 
-| Section | Content |
-|---------|---------|
-| Project context | Input schema, file size (~995 MB, 26.8 M rows), output spec |
-| Recommended stack | DuckDB over Polars/Pandas, with explicit rationale |
-| Implementation workflow | 11-step checklist executed one step at a time for review |
-| SQL patterns | `NULLIF` for CTR, `CASE WHEN` for CPA, `CREATE VIEW` over `CREATE TABLE` |
-| Output format | Exact column order, numeric precision (CTR 4dp, CPA 2dp) |
-| Error handling | 6 edge cases mapped to specific handling strategies |
-| Testing requirements | 7 required test cases, in-memory DuckDB fixture pattern |
-| PROMPTS.md requirements | Verbatim from the exam spec — file name, raw format, no editing |
-| Submission checklist | 9-point pre-submission gate |
+
+| Section                 | Content                                                                  |
+| ----------------------- | ------------------------------------------------------------------------ |
+| Project context         | Input schema, file size (~995 MB, 26.8 M rows), output spec              |
+| Recommended stack       | DuckDB over Polars/Pandas, with explicit rationale                       |
+| Implementation workflow | 11-step checklist executed one step at a time for review                 |
+| SQL patterns            | `NULLIF` for CTR, `CASE WHEN` for CPA, `CREATE VIEW` over `CREATE TABLE` |
+| Output format           | Exact column order, numeric precision (CTR 4dp, CPA 2dp)                 |
+| Error handling          | 6 edge cases mapped to specific handling strategies                      |
+| Testing requirements    | 7 required test cases, in-memory DuckDB fixture pattern                  |
+| PROMPTS.md requirements | Verbatim from the exam spec — file name, raw format, no editing          |
+| Submission checklist    | 9-point pre-submission gate                                              |
+
 
 ### How it shaped the development workflow
 
@@ -203,11 +215,13 @@ pytest tests/ -v
 
 **Test suite summary:**
 
-| File | Tests | Scope |
-|------|-------|-------|
-| `tests/test_processor.py` | 18 | Unit — SQL constants tested via in-memory DuckDB |
-| `tests/test_scenarios.py` | 35 | Integration — full pipeline, CLI, writer, edge cases |
-| **Total** | **53** | All pass in ~1.8 s |
+
+| File                      | Tests  | Scope                                                |
+| ------------------------- | ------ | ---------------------------------------------------- |
+| `tests/test_processor.py` | 18     | Unit — SQL constants tested via in-memory DuckDB     |
+| `tests/test_scenarios.py` | 35     | Integration — full pipeline, CLI, writer, edge cases |
+| **Total**                 | **53** | All pass in ~1.8 s                                   |
+
 
 ---
 
@@ -233,3 +247,4 @@ fv-sec-001-software-engineer/
 ├── PROMPTS.md              # AI prompts used during development
 └── README.md
 ```
+

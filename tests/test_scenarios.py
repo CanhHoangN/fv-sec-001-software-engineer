@@ -1,12 +1,12 @@
 """
-Scenario tests — map 1:1 with the verification guide (Bước 1–6).
+Scenario tests — map 1:1 with the verification guide (Step 1–6).
 
-Bước 1: Project structure exists
-Bước 2: Import chain works without error
-Bước 3: Missing input file → exit code 1, error on stderr
-Bước 4: Normal run with sample.csv → correct aggregated values
-Bước 5: Output column order matches submission spec
-Bước 6: Empty CSV → warning on stderr, exit code 0, empty files written
+Step 1: Project structure exists
+Step 2: Import chain works without error
+Step 3: Missing input file → exit code 1, error on stderr
+Step 4: Normal run with sample.csv → correct aggregated values
+Step 5: Output column order matches submission spec
+Step 6: Empty CSV → warning on stderr, exit code 0, empty files written
 """
 
 import os
@@ -22,7 +22,7 @@ FIXTURE = "tests/fixtures/sample.csv"
 
 
 # ---------------------------------------------------------------------------
-# Bước 1 — Project structure
+# Step 1 — Project structure
 # ---------------------------------------------------------------------------
 
 class TestProjectStructure:
@@ -45,7 +45,7 @@ class TestProjectStructure:
 
 
 # ---------------------------------------------------------------------------
-# Bước 2 — Import chain
+# Step 2 — Import chain
 # ---------------------------------------------------------------------------
 
 class TestImportChain:
@@ -66,7 +66,7 @@ class TestImportChain:
 
 
 # ---------------------------------------------------------------------------
-# Bước 3 — Missing input file → exit code 1
+# Step 3 — Missing input file → exit code 1
 # ---------------------------------------------------------------------------
 
 class TestMissingInputFile:
@@ -100,7 +100,7 @@ class TestMissingInputFile:
 
 
 # ---------------------------------------------------------------------------
-# Bước 4 — Normal run with sample.csv → correct aggregated values
+# Step 4 — Normal run with sample.csv → correct aggregated values
 # ---------------------------------------------------------------------------
 
 class TestNormalRunWithFixture:
@@ -181,7 +181,7 @@ class TestNormalRunWithFixture:
 
 
 # ---------------------------------------------------------------------------
-# Bước 5 — Column header order
+# Step 5 — Column header order
 # ---------------------------------------------------------------------------
 
 EXPECTED_COLUMNS = [
@@ -216,7 +216,7 @@ class TestColumnOrder:
 
 
 # ---------------------------------------------------------------------------
-# Bước 6 — Empty CSV → warning on stderr, exit code 0, empty files written
+# Step 6 — Empty CSV → warning on stderr, exit code 0, empty files written
 # ---------------------------------------------------------------------------
 
 class TestEmptyCSV:

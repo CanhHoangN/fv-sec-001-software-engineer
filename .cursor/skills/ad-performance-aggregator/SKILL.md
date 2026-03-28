@@ -11,6 +11,7 @@ description: Implements a memory-efficient CLI tool to process large CSV adverti
 - **Schema**: `campaign_id, date, impressions, clicks, spend, conversions`
 - **Output**: `results/top10_ctr.csv`, `results/top10_cpa.csv`
 - **CLI**: `python aggregator.py --input <path> --output <dir>`
+- **Language rule**: All code comments, docstrings, and test descriptions must be written in **English only**. No Vietnamese in source code.
 
 ---
 
