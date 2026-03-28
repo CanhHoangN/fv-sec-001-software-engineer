@@ -1,0 +1,14 @@
+# Never bake the 1 GB input file or test artifacts into the image
+input/
+results/
+tests/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.cursor/
+.git/
+README.md
+PROMPTS.md
+Dockerfile
+.dockerignore

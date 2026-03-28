@@ -1,0 +1,4 @@
+campaign_id,total_impressions,total_clicks,total_spend,total_conversions,CTR,CPA
+CMP001,15000.0,600.0,1200.0,50.0,0.04,24.0
+CMP002,20000.0,200.0,400.0,20.0,0.01,20.0
+CMP003,0.0,0.0,0.0,0.0,,

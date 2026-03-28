@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# Data — large input file is not committed
+input/ad_data.csv
+
+# Results are committed intentionally (submission requirement)
+# results/ is tracked
+
+# OS
+.DS_Store
+
+# IDE
+.cursor/
+.vscode/
